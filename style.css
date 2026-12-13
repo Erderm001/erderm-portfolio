@@ -292,28 +292,48 @@ footer {
 
 .projects-container {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px;
     margin-top: 25px;
 }
+
 
 .project-card {
     background-color: #172033;
     padding: 30px;
     border: 1px solid #263449;
-    border-radius: 12px;
-    transition: transform 0.3s ease, border-color 0.3s ease;
+    border-radius: 14px;
+    display: flex;
+    align-self: start;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .project-card h3 {
     font-size: 21px;
     margin-bottom: 15px;
     color: #f1f5f9;
+
+
+.project-image {
+    width: 100%;
+    max-width: 100%;
+    height: 160px;
+    display: block;
+    object-fit: contain;
+    object-position: center;
+    box-sizing: border-box;
+    border-radius: 10px;
+    border: 1px solid #263449;
+    margin-bottom: 20px;
+}
+
 }
 
 .project-card p {
     margin-bottom: 20px;
     color: #cbd5e1;
+    line-height: 1.7;
 }
 
 .project-card span {
@@ -321,11 +341,38 @@ footer {
     color: #38bdf8;
     font-size: 13px;
     font-weight: bold;
+    margin-bottom: 20px;
 }
 
 .project-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
     border-color: #38bdf8;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* PROJECT LINKS */
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.project-links a {
+    display: inline-block;
+    padding: 10px 16px;
+    background-color: #38bdf8;
+    color: #0f172a;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.project-links a:hover {
+    background-color: #7dd3fc;
+    transform: translateY(-2px);
 }
 
 /* RESPONSIVE PROJECT CARDS */
@@ -390,6 +437,21 @@ footer {
 
     nav ul.active {
         display: flex;
+    }
+        .projects-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .project-card {
+        min-width: 0;
+        padding: 20px;
+    }
+
+    .project-image {
+        width: 100%;
+        max-width: 100%;
+        height: 180px;
+        object-fit: contain;
     }
 }
 #backToTop {
